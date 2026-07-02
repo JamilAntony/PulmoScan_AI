@@ -5,9 +5,9 @@ const GRIS = [91, 107, 127];
 const NEGRO = [31, 41, 55];
 
 const ETIQUETAS = {
-  NORMAL: "Sin hallazgos de neumonia",
-  PNEUMONIA: "Hallazgos compatibles con neumonia",
-  REVISION_HUMANA: "Revision por especialista requerida",
+  NORMAL: "Radiografia normal (sin signos de neumonia)",
+  PNEUMONIA: "Signos de neumonia detectados",
+  REVISION_HUMANA: "Resultado no concluyente - revision por especialista",
 };
 
 const NOMBRE_CLASE = { NORMAL: "Normal", PNEUMONIA: "Neumonia" };

@@ -5,6 +5,9 @@ services:
     ports:
       - "8000:8000"
     restart: unless-stopped
+    environment:
+      # Variante del modelo PEQML: "6q" (óptimo del ablativo) o "4q" (original).
+      - PEQML_VARIANT=6q
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 30s

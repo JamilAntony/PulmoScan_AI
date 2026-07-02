@@ -1,11 +1,21 @@
-const ETIQUETAS = {
-  NORMAL: "Sin hallazgos de neumonía",
-  PNEUMONIA: "Hallazgos compatibles con neumonía",
-  REVISION_HUMANA: "Revisión por especialista requerida",
-};
-
 import { generarInformePDF } from "../report.js";
 import { IconDownload } from "./Icons.jsx";
+
+const ETIQUETAS = {
+  NORMAL: {
+    titulo: "Radiografía normal",
+    detalle: "No se identifican signos de neumonía en la imagen analizada.",
+  },
+  PNEUMONIA: {
+    titulo: "Signos de neumonía detectados",
+    detalle: "La imagen presenta patrones compatibles con neumonía.",
+  },
+  REVISION_HUMANA: {
+    titulo: "Resultado no concluyente",
+    detalle:
+      "El sistema no alcanzó una confianza suficiente para emitir un resultado. Se recomienda la evaluación de un especialista.",
+  },
+};
 
 function tonoPorConfianza(conf, revision) {
   if (revision) return "danger";
@@ -58,17 +68,19 @@ function Resultado({ r, info, previewUrl, fileName }) {
   const tono = tonoPorConfianza(r.confianza, revision);
   const usoResnet = r.tiempos.resnet_ms !== null;
 
+  const etiqueta = ETIQUETAS[r.diagnostico] || { titulo: r.diagnostico, detalle: "" };
+
   return (
     <div>
       <div className={`diag-card ${tono}`}>
+        <span className="diag-kicker">Análisis completado · Diagnóstico</span>
         <div className="diag-header">
-          <span className={`diag-label text-${tono}`}>
-            {ETIQUETAS[r.diagnostico] || r.diagnostico}
-          </span>
+          <span className={`diag-label text-${tono}`}>{etiqueta.titulo}</span>
           <span className={`diag-conf text-${tono}`}>
             {(r.confianza * 100).toFixed(1)} % de confianza
           </span>
         </div>
+        {etiqueta.detalle && <p className="diag-detalle">{etiqueta.detalle}</p>}
         <div className="conf-track">
           <div
             className={`conf-fill ${tono}`}

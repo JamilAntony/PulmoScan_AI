@@ -10,8 +10,8 @@ from torchvision.models import resnet18
 
 from . import config
 
-N_QUBITS = 6
-N_LAYERS = 2
+N_QUBITS = config.N_QUBITS
+N_LAYERS = config.N_LAYERS
 
 
 def _get_qdev(n: int):
