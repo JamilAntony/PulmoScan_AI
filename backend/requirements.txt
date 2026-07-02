@@ -1,0 +1,8 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+pillow>=10.0
+numpy>=1.26
+pydicom>=3.0
+pennylane>=0.38
+pennylane-lightning>=0.38
